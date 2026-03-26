@@ -14,6 +14,7 @@ try {
 const fs = require("fs");
 const path = require("path");
 const bodyParser = require("body-parser");
+var execSync = require("child_process").execSync;
 const router = express.Router();
 
 const enableCORS = function (req, res, next) {
@@ -398,6 +399,24 @@ router.post("/query-tools", function (req, res, next) {
 });
 
 app.use("/_api", enableCORS, router);
+
+app.get("/_api/user-email", function (req, res) {
+  let email = "";
+
+  const TEST_MAIL = process.argv.includes("--testmail");
+
+  if (TEST_MAIL) {
+    email = "fagroudfatimazahra0512@gmail.com";
+  } else {
+    try {
+      email = execSync("git config --get user.email", { encoding: "utf8" }).trim();
+    } catch (e) {
+      email = "";
+    }
+  }
+
+  res.json({ email });
+});
 
 // Error handler
 app.use(function (err, req, res, next) {
