@@ -398,8 +398,6 @@ router.post("/query-tools", function (req, res, next) {
   });
 });
 
-app.use("/_api", enableCORS, router);
-
 app.get("/_api/user-email", function (req, res) {
   let email = "";
 
@@ -417,6 +415,8 @@ app.get("/_api/user-email", function (req, res) {
 
   res.json({ email });
 });
+
+app.use("/_api", enableCORS, router);
 
 // Error handler
 app.use(function (err, req, res, next) {
