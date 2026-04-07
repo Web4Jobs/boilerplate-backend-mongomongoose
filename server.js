@@ -398,7 +398,7 @@ router.post("/query-tools", function (req, res, next) {
   });
 });
 
-app.get("/_api/user-email", function (req, res) {
+app.get("/_api/user-email", enableCORS, function (req, res) {
   let email = "";
 
   const TEST_MAIL = process.argv.includes("--testmail");
